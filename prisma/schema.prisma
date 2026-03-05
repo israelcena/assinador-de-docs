@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Envelope {
+  id                 String     @id @default(uuid())
+  docusignEnvelopeId String
+  status             String     @default("draft") // draft, sent, delivered, completed, declined, voided
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  documents          Document[]
+  signers            Signer[]
+}
+
+model Document {
+  id                String   @id @default(uuid())
+  envelopeId        String
+  name              String
+  mimeType          String
+  googleDriveFileId String
+
+  envelope          Envelope @relation(fields: [envelopeId], references: [id], onDelete: Cascade)
+}
+
+model Signer {
+  id         String   @id @default(uuid())
+  envelopeId String
+  name       String
+  email      String
+  flowType   String   // remote | embedded
+  status     String   @default("pending") // pending | signed
+
+  envelope   Envelope @relation(fields: [envelopeId], references: [id], onDelete: Cascade)
+}

@@ -1,13 +1,38 @@
 {
-  "name": "assinador-de-docs",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "tempapp",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "docusign-esign": "^8.2.0",
+    "lucide-react": "^0.477.0",
+    "next": "16.1.6",
+    "next-auth": "^5.0.0-beta.25",
+    "pdf-lib": "^1.17.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "jsdom": "^26.0.0",
+    "prisma": "^6.4.1",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3.0.7"
+  }
 }
